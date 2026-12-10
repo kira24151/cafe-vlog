@@ -1,0 +1,25 @@
+<h1 class="text-xl font-bold mb-3">☕ カフェ一覧</h1>
+
+<!-- 絞り込み検索フォーム -->
+<%= form_with url: cafes_path, method: :get, local: true, class: "flex gap-2 mb-4" do |f| %>
+  <%= f.text_field :keyword, value: params[:keyword], placeholder: "店名や住所で検索（例：出雲）", class: "flex-1 rounded-lg border-stone-300 text-sm px-3 py-2 border" %>
+  <%= f.submit "検索", class: "bg-amber-800 text-white px-4 py-2 rounded-lg text-sm font-bold cursor-pointer" %>
+<% end %>
+
+<!-- 店舗リスト -->
+<div class="space-y-3">
+  <% @cafes.each do |cafe| %>
+    <%= link_to cafe_path(cafe), class: "block bg-white p-4 rounded-xl shadow-sm border border-stone-200 hover:border-amber-600 transition" do %>
+      <div class="flex justify-between items-start">
+        <div>
+          <h2 class="font-bold text-lg text-amber-950"><%= cafe.name %></h2>
+          <p class="text-xs text-stone-500 mt-1">📍 <%= cafe.address %></p>
+        </div>
+        <span class="bg-amber-100 text-amber-900 text-xs px-2 py-1 rounded-full">
+          投稿 <%= cafe.posts.where(is_public: true).count %>件
+        </span>
+      </div>
+      <p class="text-sm text-stone-600 mt-2 line-clamp-2"><%= cafe.description %></p>
+    <% end %>
+  <% end %>
+</div>

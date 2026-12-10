@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: one
+  cafe: one
+  visited_on: 2026-12-10
+  content: MyText
+  is_public: false
+
+two:
+  user: two
+  cafe: two
+  visited_on: 2026-12-10
+  content: MyText
+  is_public: false

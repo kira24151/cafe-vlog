@@ -1,0 +1,37 @@
+<h1 class="text-xl font-bold mb-3">🗺️ 地域のカフェマップ</h1>
+
+<!-- 地図を表示する枠（高さを指定） -->
+<div id="map" class="w-full h-96 rounded-xl shadow border border-stone-200 z-10"></div>
+
+<script>
+  function initCafeMap() {
+    const container = L.DomUtil.get('map');
+    if (!container) return;
+    if (container._leaflet_id != null) { container._leaflet_id = null; }
+
+    // 出雲市周辺を中心に地図を初期化
+    const map = L.map('map').setView([35.3670, 132.7547], 13);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    const cafes = <%= raw @cafes.to_json(only: [:id, :name, :address, :latitude, :longitude]) %>;
+
+    cafes.forEach(cafe => {
+      if (cafe.latitude && cafe.longitude) {
+        const marker = L.marker([cafe.latitude, cafe.longitude]).addTo(map);
+        marker.bindPopup(`
+          <div class="text-sm">
+            <p class="font-bold text-amber-900 mb-1">${cafe.name}</p>
+            <p class="text-xs text-stone-500 mb-2">${cafe.address}</p>
+            <a href="/cafes/${cafe.id}" class="inline-block bg-amber-800 text-white text-xs px-2 py-1 rounded">詳細・Vlogを見る</a>
+          </div>
+        `);
+      }
+    });
+  }
+
+  document.addEventListener("turbo:load", initCafeMap);
+  document.addEventListener("DOMContentLoaded", initCafeMap);
+</script>

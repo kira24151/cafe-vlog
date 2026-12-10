@@ -1,0 +1,37 @@
+<h1 class="text-xl font-bold mb-4">✏️ カフェのVlog・感想を投稿</h1>
+
+<div class="bg-white p-5 rounded-xl shadow-sm border border-stone-200">
+  <%= form_with model: @post, local: true, class: "space-y-4" do |f| %>
+    <!-- カフェ選択 -->
+    <div>
+      <%= f.label :cafe_id, "カフェを選択", class: "block text-sm font-bold mb-1" %>
+      <%= f.collection_select :cafe_id, @cafes, :id, :name, { prompt: "お店を選んでください" }, { class: "w-full rounded-lg border-stone-300 border p-2 text-sm", required: true } %>
+    </div>
+
+    <!-- 訪問日 -->
+    <div>
+      <%= f.label :visited_on, "訪問日", class: "block text-sm font-bold mb-1" %>
+      <%= f.date_field :visited_on, class: "w-full rounded-lg border-stone-300 border p-2 text-sm", required: true %>
+    </div>
+
+    <!-- 写真・Vlog動画（複数枚選択可能） -->
+    <div>
+      <%= f.label :media, "写真・Vlog動画（複数選択可）", class: "block text-sm font-bold mb-1" %>
+      <%= f.file_field :media, multiple: true, accept: "image/*,video/*", class: "w-full text-sm text-stone-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amber-100 file:text-amber-900" %>
+    </div>
+
+    <!-- 感想・タグ -->
+    <div>
+      <%= f.label :content, "感想・おすすめポイント", class: "block text-sm font-bold mb-1" %>
+      <%= f.text_area :content, rows: 4, placeholder: "お店の雰囲気やおすすめメニュー、#Wi-Fiあり などのタグを自由に書いてください", class: "w-full rounded-lg border-stone-300 border p-2 text-sm", required: true %>
+    </div>
+
+    <!-- 公開・非公開設定 -->
+    <div class="flex items-center gap-2">
+      <%= f.check_box :is_public, class: "rounded text-amber-800" %>
+      <%= f.label :is_public, "みんなに公開する（チェックを外すと自分だけの非公開メモになります）", class: "text-sm" %>
+    </div>
+
+    <%= f.submit "投稿する", class: "w-full bg-amber-800 hover:bg-amber-700 text-white font-bold py-3 rounded-xl cursor-pointer" %>
+  <% end %>
+</div>

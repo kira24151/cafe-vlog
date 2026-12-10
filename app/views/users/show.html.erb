@@ -1,0 +1,26 @@
+<div class="bg-white p-5 rounded-xl shadow-sm border border-stone-200 mb-6">
+  <h1 class="text-xl font-bold text-amber-950">👤 <%= @user.nickname.presence || "ユーザー" %> のマイページ</h1>
+  <p class="text-xs text-stone-500 mt-1"><%= @user.email %></p>
+  <div class="flex gap-4 mt-3 text-sm">
+    <span>投稿数: <b><%= @posts.count %></b>件</span>
+    <span>行きたい登録: <b><%= @user.bookmarked_cafes.count %></b>件</span>
+  </div>
+</div>
+
+<h2 class="font-bold text-lg mb-3">📝 自分の投稿履歴</h2>
+
+<% if @posts.empty? %>
+  <p class="text-sm text-stone-500">まだ投稿がありません。</p>
+<% else %>
+  <div class="space-y-3">
+    <% @posts.each do |post| %>
+      <div class="bg-white p-4 rounded-xl border border-stone-200">
+        <div class="flex justify-between items-center mb-1">
+          <%= link_to post.cafe.name, cafe_path(post.cafe), class: "font-bold text-amber-900 hover:underline" %>
+          <span class="text-xs text-stone-400"><%= post.visited_on %></span>
+        </div>
+        <p class="text-sm text-stone-700"><%= post.content %></p>
+      </div>
+    <% end %>
+  </div>
+<% end %>
