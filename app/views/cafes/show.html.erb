@@ -1,69 +1,114 @@
-<div class="bg-white p-5 rounded-xl shadow-sm border border-stone-200 mb-6">
-  <h1 class="text-2xl font-bold text-amber-950"><%= @cafe.name %></h1>
-  <p class="text-sm text-stone-500 mt-1">📍 <%= @cafe.address %></p>
-  <p class="text-sm text-stone-700 mt-3 leading-relaxed"><%= @cafe.description %></p>
+<div class="mb-3">
+  <%= link_to cafes_path, class: "small cv-text-muted text-decoration-none d-inline-flex align-items-center gap-1" do %>
+    <i class="bi bi-arrow-left"></i>カフェ一覧へ戻る
+  <% end %>
+</div>
 
-  <!-- アクションボタン群（経路検索・行きたい登録・このお店を投稿） -->
-  <div class="flex flex-wrap gap-2 mt-4 pt-4 border-t border-stone-100">
-    <!-- 改善計画：Googleマップ経路検索ボタン -->
-    <% if @cafe.latitude && @cafe.longitude %>
-      <%= link_to "🧭 経路を検索", "https://www.google.com/maps/dir/?api=1&destination=#{@cafe.latitude},#{@cafe.longitude}", target: "_blank", rel: "noopener", class: "bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold px-3 py-2 rounded-lg" %>
-    <% end %>
+<div class="cv-card p-4 mb-4">
+  <h1 class="h4 fw-bold cv-text-espresso mb-2"><%= @cafe.name %></h1>
+  <p class="small cv-text-muted mb-3">
+    <i class="bi bi-geo-alt-fill cv-text-latte me-1"></i><%= @cafe.address %>
+  </p>
 
-    <!-- マイマップ（「行きたい」登録・解除） -->
-    <% if user_signed_in? %>
-      <% if current_user.bookmarked_cafes.include?(@cafe) %>
-        <%= button_to "★ 行きたい解除", cafe_bookmark_path(@cafe), method: :delete, class: "bg-amber-500 text-white text-xs font-bold px-3 py-2 rounded-lg" %>
-      <% else %>
-        <%= button_to "☆ 行きたい登録", cafe_bookmark_path(@cafe), method: :post, class: "bg-stone-200 hover:bg-stone-300 text-stone-800 text-xs font-bold px-3 py-2 rounded-lg" %>
+  <% if @cafe.description.present? %>
+    <p class="mb-0" style="line-height: 1.75;"><%= @cafe.description %></p>
+  <% end %>
+
+  <hr class="my-4" style="border-color: var(--cv-border);">
+
+  <div class="d-flex flex-wrap gap-2">
+    <% if @cafe.latitude.present? && @cafe.longitude.present? %>
+      <%= link_to "https://www.google.com/maps/dir/?api=1&destination=#{@cafe.latitude},#{@cafe.longitude}",
+                  target: "_blank", rel: "noopener",
+                  class: "btn btn-outline-espresso btn-sm rounded-pill px-3" do %>
+        <i class="bi bi-sign-turn-right me-1"></i>経路を検索
       <% end %>
     <% end %>
 
-    <!-- このカフェのVlogを投稿するリンク -->
-    <%= link_to "✏️ 感想・Vlogを投稿", new_post_path(cafe_id: @cafe.id), class: "bg-amber-800 hover:bg-amber-700 text-white text-xs font-bold px-3 py-2 rounded-lg" %>
+    <% if user_signed_in? %>
+      <% if @is_bookmarked %>
+        <%= button_to cafe_bookmark_path(@cafe), method: :delete, form_class: "d-inline", class: "btn btn-latte btn-sm rounded-pill px-3" do %>
+          <i class="bi bi-bookmark-heart-fill me-1"></i>行きたい解除
+        <% end %>
+      <% else %>
+        <%= button_to cafe_bookmark_path(@cafe), method: :post, form_class: "d-inline", class: "btn btn-outline-espresso btn-sm rounded-pill px-3" do %>
+          <i class="bi bi-bookmark-heart me-1"></i>行きたい登録
+        <% end %>
+      <% end %>
+    <% end %>
+
+    <%= link_to new_post_path(cafe_id: @cafe.id), class: "btn btn-espresso btn-sm rounded-pill px-3 ms-sm-auto" do %>
+      <i class="bi bi-pencil-square me-1"></i>Vlog・感想を投稿
+    <% end %>
   </div>
 </div>
 
-<!-- このカフェの投稿一覧 -->
-<h2 class="font-bold text-lg mb-3">🎬 みんなのVlog・感想（<%= @posts.count %>件）</h2>
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="h6 fw-bold mb-0 cv-text-espresso">
+    <i class="bi bi-camera-reels-fill cv-text-latte me-1"></i>みんなのVlog・感想
+  </h2>
+  <span class="badge rounded-pill cv-badge-latte px-3 py-1"><%= @posts.size %>件</span>
+</div>
 
 <% if @posts.empty? %>
-  <p class="text-sm text-stone-500 bg-white p-4 rounded-xl border border-stone-200">まだ投稿がありません。最初の感想を投稿してみましょう！</p>
+  <div class="cv-card p-5 text-center">
+    <i class="bi bi-journal-text fs-1 cv-text-latte d-block mb-2"></i>
+    <p class="fw-bold mb-1 cv-text-espresso">まだ投稿がありません</p>
+    <p class="small cv-text-muted mb-3">最初の写真や感想をシェアしてみましょう。</p>
+    <%= link_to "投稿する", new_post_path(cafe_id: @cafe.id), class: "btn btn-espresso btn-sm rounded-pill px-4" %>
+  </div>
 <% else %>
-  <div class="space-y-4">
+  <div class="d-grid gap-3">
     <% @posts.each do |post| %>
-      <div class="bg-white p-4 rounded-xl shadow-sm border border-stone-200">
-        <div class="flex justify-between items-center text-xs text-stone-500 mb-2">
-          <span class="font-bold text-stone-700">👤 <%= post.user.nickname.presence || "ユーザー" %></span>
-          <div>
-            <% unless post.is_public %>
-              <span class="bg-stone-200 text-stone-700 px-2 py-0.5 rounded mr-1">非公開</span>
-            <% end %>
-            <span>訪問日: <%= post.visited_on %></span>
+      <% display_name = post.user.nickname.presence || "ゲスト" %>
+      <% media_files = post.media.to_a %>
+      <article class="cv-card p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div class="d-flex align-items-center gap-2">
+            <span class="cv-avatar"><%= display_name.first.upcase %></span>
+            <div>
+              <div class="small fw-bold cv-text-espresso"><%= display_name %></div>
+              <div class="small cv-text-muted" style="font-size: 0.75rem;">
+                訪問日: <%= post.visited_on&.strftime("%Y/%m/%d") || "未設定" %>
+              </div>
+            </div>
           </div>
-        </div>
 
-        <p class="text-sm text-stone-800 whitespace-pre-wrap mb-3"><%= post.content %></p>
-
-        <!-- 複数枚の画像・動画表示 -->
-        <% if post.media.attached? %>
-          <div class="grid grid-cols-2 gap-2 mt-2">
-            <% post.media.each do |file| %>
-              <% if file.video? %>
-                <%= video_tag url_for(file), controls: true, class: "w-full rounded-lg max-h-60 object-cover" %>
-              <% else %>
-                <%= image_tag file, class: "w-full rounded-lg max-h-60 object-cover" %>
+          <div class="d-flex align-items-center gap-2">
+            <% unless post.is_public %>
+              <span class="badge rounded-pill bg-secondary-subtle text-secondary-emphasis border px-2 py-1">
+                <i class="bi bi-lock-fill me-1"></i>非公開
+              </span>
+            <% end %>
+            <% if post.user == current_user %>
+              <%= button_to post_path(post), method: :delete, form_class: "d-inline",
+                            data: { turbo_confirm: "この投稿を削除しますか？" },
+                            class: "btn btn-link btn-sm text-danger text-decoration-none p-1",
+                            title: "削除" do %>
+                <i class="bi bi-trash3"></i>
               <% end %>
             <% end %>
           </div>
-        <% end %>
+        </div>
 
-        <% if post.user == current_user %>
-          <div class="text-right mt-2">
-            <%= button_to "削除", post_path(post), method: :delete, data: { turbo_confirm: "本当に削除しますか？" }, class: "text-xs text-rose-600 hover:underline" %>
+        <p class="mb-3" style="white-space: pre-wrap; line-height: 1.7;"><%= post.content %></p>
+
+        <% if media_files.any? %>
+          <div class="row g-2">
+            <% col_class = media_files.size == 1 ? "col-12" : "col-6" %>
+            <% img_class = media_files.size == 1 ? "cv-media-item cv-media-single" : "cv-media-item" %>
+            <% media_files.each do |file| %>
+              <div class="<%= col_class %>">
+                <% if file.video? %>
+                  <%= video_tag url_for(file), controls: true, class: img_class %>
+                <% else %>
+                  <%= image_tag file, class: img_class %>
+                <% end %>
+              </div>
+            <% end %>
           </div>
         <% end %>
-      </div>
+      </article>
     <% end %>
   </div>
 <% end %>

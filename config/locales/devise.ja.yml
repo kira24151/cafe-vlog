@@ -1,0 +1,24 @@
+ja:
+  devise:
+    failure:
+      already_authenticated: すでにログインしています。
+      inactive: アカウントが有効化されていません。
+      invalid: メールアドレスまたはパスワードが正しくありません。
+      last_attempt: もう1回間違えるとアカウントがロックされます。
+      locked: アカウントがロックされています。
+      not_found_in_database: メールアドレスまたはパスワードが正しくありません。
+      timeout: セッションが切れました。もう一度ログインしてください。
+      unauthenticated: この操作にはログインが必要です。
+      unconfirmed: メールアドレスの確認が完了していません。
+    sessions:
+      signed_in: ログインしました。
+      signed_out: ログアウトしました。
+      already_signed_out: すでにログアウトしています。
+    registrations:
+      signed_up: アカウント登録が完了しました。ようこそ！
+      updated: アカウント情報を更新しました。
+      destroyed: アカウントを削除しました。
+    passwords:
+      send_instructions: パスワード再設定の案内をメールで送信しました。
+      updated: パスワードを変更しました。
+      updated_not_active: パスワードを変更しました。

@@ -1,0 +1,43 @@
+<div class="mb-3">
+  <%= link_to profile_path, class: "small cv-text-muted text-decoration-none d-inline-flex align-items-center gap-1" do %>
+    <i class="bi bi-arrow-left"></i>マイページへ戻る
+  <% end %>
+</div>
+
+<div class="cv-card p-4 mx-auto" style="max-width: 480px;">
+  <h1 class="h5 fw-bold cv-text-espresso mb-1">
+    <i class="bi bi-gear-fill cv-text-latte me-1"></i>アカウント設定
+  </h1>
+  <p class="small cv-text-muted mb-4">ニックネームやメールアドレスを変更できます。</p>
+
+  <%= render "devise/shared/error_messages", resource: resource %>
+
+  <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put, data: { turbo: false } }) do |f| %>
+    <div class="mb-3">
+      <%= f.label :nickname, "ニックネーム", class: "form-label small fw-bold cv-text-espresso" %>
+      <%= f.text_field :nickname, autofocus: true, class: "form-control" %>
+    </div>
+
+    <div class="mb-3">
+      <%= f.label :email, "メールアドレス", class: "form-label small fw-bold cv-text-espresso" %>
+      <%= f.email_field :email, autocomplete: "email", class: "form-control" %>
+    </div>
+
+    <div class="mb-3">
+      <%= f.label :password, "新しいパスワード（変更しない場合は空欄）", class: "form-label small fw-bold cv-text-espresso" %>
+      <%= f.password_field :password, autocomplete: "new-password", placeholder: "6文字以上", class: "form-control" %>
+    </div>
+
+    <div class="mb-3">
+      <%= f.label :password_confirmation, "新しいパスワード（確認用）", class: "form-label small fw-bold cv-text-espresso" %>
+      <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "form-control" %>
+    </div>
+
+    <div class="p-3 rounded-4 mb-4" style="background-color: var(--cv-bg); border: 1px solid var(--cv-border);">
+      <%= f.label :current_password, "現在のパスワード（変更を保存するには必須）", class: "form-label small fw-bold cv-text-espresso" %>
+      <%= f.password_field :current_password, autocomplete: "current-password", class: "form-control", required: true %>
+    </div>
+
+    <%= f.submit "変更を保存する", class: "btn btn-espresso w-100 rounded-pill py-2 fw-bold" %>
+  <% end %>
+</div>

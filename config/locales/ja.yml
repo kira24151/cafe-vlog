@@ -1,0 +1,21 @@
+ja:
+  activerecord:
+    models:
+      user: ユーザー
+      cafe: カフェ
+      post: 投稿
+    attributes:
+      user:
+        email: メールアドレス
+        password: パスワード
+        password_confirmation: パスワード（確認用）
+        current_password: 現在のパスワード
+        nickname: ニックネーム
+        remember_me: ログイン状態を保持する
+      post:
+        cafe_id: カフェ
+        cafe: カフェ
+        visited_on: 訪問日
+        content: 感想・おすすめポイント
+        media: 写真・動画
+        is_public: 公開設定

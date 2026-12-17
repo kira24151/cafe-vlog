@@ -1,0 +1,37 @@
+<div class="cv-card p-4 mx-auto" style="max-width: 440px;">
+  <div class="text-center mb-4">
+    <i class="bi bi-cup-hot-fill fs-1 cv-text-latte"></i>
+    <h1 class="h4 fw-bold cv-text-espresso mt-2 mb-1">新規アカウント登録</h1>
+    <p class="small cv-text-muted mb-0">お気に入りのカフェ記録をはじめましょう</p>
+  </div>
+
+  <%= render "devise/shared/error_messages", resource: resource %>
+
+  <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { data: { turbo: false } }) do |f| %>
+    <div class="mb-3">
+      <%= f.label :nickname, "ニックネーム", class: "form-label small fw-bold cv-text-espresso" %>
+      <%= f.text_field :nickname, autofocus: true, placeholder: "例：カフェ好き（あとで変更可）", class: "form-control" %>
+    </div>
+
+    <div class="mb-3">
+      <%= f.label :email, "メールアドレス", class: "form-label small fw-bold cv-text-espresso" %>
+      <%= f.email_field :email, autocomplete: "email", placeholder: "you@example.com", class: "form-control", required: true %>
+    </div>
+
+    <div class="mb-3">
+      <%= f.label :password, "パスワード", class: "form-label small fw-bold cv-text-espresso" %>
+      <%= f.password_field :password, autocomplete: "new-password", placeholder: "6文字以上のパスワード", class: "form-control", required: true %>
+    </div>
+
+    <div class="mb-4">
+      <%= f.label :password_confirmation, "パスワード（確認用）", class: "form-label small fw-bold cv-text-espresso" %>
+      <%= f.password_field :password_confirmation, autocomplete: "new-password", placeholder: "同じパスワードをもう一度入力", class: "form-control", required: true %>
+    </div>
+
+    <%= f.submit "登録する", class: "btn btn-espresso w-100 rounded-pill py-2 fw-bold mb-3" %>
+  <% end %>
+
+  <div class="text-center small">
+    <%= link_to "すでにアカウントをお持ちの方はこちら（ログイン）", new_session_path(resource_name), class: "cv-text-latte fw-bold text-decoration-none" %>
+  </div>
+</div>

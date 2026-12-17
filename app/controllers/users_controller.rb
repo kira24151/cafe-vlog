@@ -3,6 +3,7 @@ class UsersController < ApplicationController
 
   def show
     @user = current_user
-    @posts = @user.posts.includes(:cafe).order(created_at: :desc)
+    @posts = @user.posts.includes(:cafe).with_attached_media.order(created_at: :desc)
+    @bookmark_count = @user.bookmarks.count
   end
 end

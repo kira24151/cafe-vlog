@@ -1,25 +1,51 @@
-<h1 class="text-xl font-bold mb-3">☕ カフェ一覧</h1>
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h5 fw-bold mb-0 cv-text-espresso">
+    <i class="bi bi-cup-hot-fill cv-text-latte me-1"></i>カフェ一覧
+  </h1>
+  <span class="badge rounded-pill cv-badge-latte px-3 py-2"><%= @cafes.size %> 店舗</span>
+</div>
 
-<!-- 絞り込み検索フォーム -->
-<%= form_with url: cafes_path, method: :get, local: true, class: "flex gap-2 mb-4" do |f| %>
-  <%= f.text_field :keyword, value: params[:keyword], placeholder: "店名や住所で検索（例：出雲）", class: "flex-1 rounded-lg border-stone-300 text-sm px-3 py-2 border" %>
-  <%= f.submit "検索", class: "bg-amber-800 text-white px-4 py-2 rounded-lg text-sm font-bold cursor-pointer" %>
+<%= form_with url: cafes_path, method: :get, local: true, class: "mb-4" do |f| %>
+  <div class="input-group shadow-sm rounded-pill overflow-hidden bg-white border" style="border-color: var(--cv-border) !important;">
+    <span class="input-group-text bg-white border-0 ps-3 cv-text-muted">
+      <i class="bi bi-search"></i>
+    </span>
+    <%= f.text_field :keyword, value: params[:keyword], placeholder: "店名や住所で検索（例：出雲）", class: "form-control border-0 shadow-none px-2" %>
+    <% if params[:keyword].present? %>
+      <%= link_to cafes_path, class: "btn bg-white border-0 cv-text-muted d-flex align-items-center px-2", title: "検索をクリア" do %>
+        <i class="bi bi-x-circle-fill"></i>
+      <% end %>
+    <% end %>
+    <%= f.submit "検索", class: "btn btn-espresso px-4 fw-medium" %>
+  </div>
 <% end %>
 
-<!-- 店舗リスト -->
-<div class="space-y-3">
-  <% @cafes.each do |cafe| %>
-    <%= link_to cafe_path(cafe), class: "block bg-white p-4 rounded-xl shadow-sm border border-stone-200 hover:border-amber-600 transition" do %>
-      <div class="flex justify-between items-start">
-        <div>
-          <h2 class="font-bold text-lg text-amber-950"><%= cafe.name %></h2>
-          <p class="text-xs text-stone-500 mt-1">📍 <%= cafe.address %></p>
+<% if @cafes.empty? %>
+  <div class="cv-card p-5 text-center">
+    <i class="bi bi-cup fs-1 cv-text-latte d-block mb-2"></i>
+    <p class="fw-bold mb-1 cv-text-espresso">一致するカフェが見つかりませんでした</p>
+    <p class="small cv-text-muted mb-3">別のキーワードで検索してみてください。</p>
+    <%= link_to "すべてのお店を表示", cafes_path, class: "btn btn-outline-espresso btn-sm rounded-pill px-4" %>
+  </div>
+<% else %>
+  <div class="d-grid gap-3">
+    <% @cafes.each do |cafe| %>
+      <%= link_to cafe_path(cafe), class: "cv-card cv-cafe-card p-4 text-decoration-none text-reset d-block" do %>
+        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+          <div>
+            <h2 class="h6 fw-bold mb-1 cv-text-espresso fs-5"><%= cafe.name %></h2>
+            <p class="small cv-text-muted mb-0">
+              <i class="bi bi-geo-alt me-1 cv-text-latte"></i><%= cafe.address %>
+            </p>
+          </div>
+          <span class="badge rounded-pill cv-badge-latte px-3 py-2 text-nowrap">
+            <i class="bi bi-camera-reels me-1"></i><%= @public_post_counts[cafe.id].to_i %>件
+          </span>
         </div>
-        <span class="bg-amber-100 text-amber-900 text-xs px-2 py-1 rounded-full">
-          投稿 <%= cafe.posts.where(is_public: true).count %>件
-        </span>
-      </div>
-      <p class="text-sm text-stone-600 mt-2 line-clamp-2"><%= cafe.description %></p>
+        <% if cafe.description.present? %>
+          <p class="small cv-text-muted mb-0 cv-line-clamp-2"><%= cafe.description %></p>
+        <% end %>
+      <% end %>
     <% end %>
-  <% end %>
-</div>
+  </div>
+<% end %>

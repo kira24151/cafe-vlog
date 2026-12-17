@@ -1,36 +1,31 @@
-<h1 class="text-xl font-bold mb-3">📍 マイマップ（行きたいカフェ）</h1>
+<div class="mb-3">
+  <h1 class="h5 fw-bold mb-0 cv-text-espresso">
+    <i class="bi bi-bookmark-heart-fill cv-text-latte me-1"></i>マイマップ
+  </h1>
+  <p class="small cv-text-muted mb-0 mt-1">「行きたい」登録したカフェをまとめて表示</p>
+</div>
 
 <% if @cafes.empty? %>
-  <div class="bg-white p-5 rounded-xl border border-stone-200 text-center">
-    <p class="text-sm text-stone-600 mb-3">まだ「行きたい」登録されたカフェがありません。</p>
-    <%= link_to "カフェ一覧から探す", cafes_path, class: "inline-block bg-amber-800 text-white text-xs font-bold px-4 py-2 rounded-lg" %>
+  <div class="cv-card p-5 text-center">
+    <i class="bi bi-bookmark-heart fs-1 cv-text-latte d-block mb-2"></i>
+    <p class="fw-bold mb-1 cv-text-espresso">まだ登録されたカフェがありません</p>
+    <p class="small cv-text-muted mb-3">気になるお店の詳細ページから「行きたい登録」するとここに集まります。</p>
+    <%= link_to "カフェ一覧から探す", cafes_path, class: "btn btn-espresso btn-sm rounded-pill px-4" %>
   </div>
 <% else %>
-  <div id="my-map" class="w-full h-80 rounded-xl shadow border border-stone-200 mb-4 z-10"></div>
-
-  <div class="space-y-2">
-    <% @cafes.each do |cafe| %>
-      <%= link_to cafe.name, cafe_path(cafe), class: "block bg-white p-3 rounded-lg border border-stone-200 font-bold text-amber-950 text-sm" %>
-    <% end %>
+  <div class="cv-card p-2 mb-4">
+    <div id="my-map" class="cafe-map cafe-map-sm" data-cafes="<%= @cafes.to_json(only: [:id, :name, :address, :latitude, :longitude]) %>"></div>
   </div>
 
-  <script>
-    document.addEventListener("turbo:load", function() {
-      const container = L.DomUtil.get('my-map');
-      if (container != null) { container._leaflet_id = null; }
-
-      const map = L.map('my-map').setView([35.3670, 132.7547], 13);
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; OpenStreetMap contributors'
-      }).addTo(map);
-
-      const cafes = <%= raw @cafes.to_json(only: [:id, :name, :address, :latitude, :longitude]) %>;
-      cafes.forEach(cafe => {
-        if (cafe.latitude && cafe.longitude) {
-          L.marker([cafe.latitude, cafe.longitude]).addTo(map)
-            .bindPopup(`<b>${cafe.name}</b><br><a href="/cafes/${cafe.id}">詳細を見る</a>`);
-        }
-      });
-    });
-  </script>
+  <div class="d-grid gap-2">
+    <% @cafes.each do |cafe| %>
+      <%= link_to cafe_path(cafe), class: "cv-card cv-cafe-card p-3 text-decoration-none text-reset d-flex justify-content-between align-items-center" do %>
+        <div>
+          <div class="fw-bold cv-text-espresso"><%= cafe.name %></div>
+          <div class="small cv-text-muted"><i class="bi bi-geo-alt me-1 cv-text-latte"></i><%= cafe.address %></div>
+        </div>
+        <i class="bi bi-chevron-right cv-text-muted"></i>
+      <% end %>
+    <% end %>
+  </div>
 <% end %>

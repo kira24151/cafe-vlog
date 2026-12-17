@@ -1,15 +1,301 @@
 /*
- * This is a manifest file that'll be compiled into application.css, which will include all the files
- * listed below.
- *
- * Any CSS (and SCSS, if configured) file within this directory, lib/assets/stylesheets, or any plugin's
- * vendor/assets/stylesheets directory can be referenced here using a relative path.
- *
- * You're free to add application-wide styles to this file and they'll appear at the bottom of the
- * compiled file so the styles you add here take precedence over styles defined in any other CSS
- * files in this directory. Styles in this file should be added after the last require_* statement.
- * It is generally better to create a new file per style scope.
+ * This is a manifest file that'll be compiled into application.css.
  *
  *= require_tree .
  *= require_self
  */
+
+ :root {
+    --cv-bg: #f6f1ea;
+    --cv-surface: #ffffff;
+    --cv-espresso: #3a261d;
+    --cv-espresso-hover: #281913;
+    --cv-latte: #b07d56;
+    --cv-latte-soft: #efe5d8;
+    --cv-ink: #2c2420;
+    --cv-muted: #786a61;
+    --cv-border: #e7ddd1;
+    --cv-danger: #b5453d;
+    --cv-success: #4f775d;
+  }
+  
+  body {
+    font-family: "Noto Sans JP", system-ui, -apple-system, sans-serif;
+    background-color: var(--cv-bg);
+    color: var(--cv-ink);
+    padding-bottom: 96px;
+    min-height: 100vh;
+  }
+  
+  .cv-brand {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #fffaf4 !important;
+    text-decoration: none;
+  }
+  
+  .cv-serif {
+    font-family: "Playfair Display", Georgia, serif;
+  }
+  
+  .cv-container {
+    max-width: 680px;
+  }
+  
+  /* ヘッダー */
+  .cv-header {
+    background-color: var(--cv-espresso);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    z-index: 1030;
+  }
+  
+  .cv-user-chip {
+    color: #f4ebe1;
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: opacity 0.15s ease;
+  }
+  
+  .cv-user-chip:hover {
+    color: #ffffff;
+    opacity: 0.85;
+  }
+  
+  /* ボタン */
+  .btn-espresso {
+    background-color: var(--cv-espresso);
+    border-color: var(--cv-espresso);
+    color: #fffaf4;
+  }
+  
+  .btn-espresso:hover,
+  .btn-espresso:focus {
+    background-color: var(--cv-espresso-hover);
+    border-color: var(--cv-espresso-hover);
+    color: #ffffff;
+  }
+  
+  .btn-outline-espresso {
+    color: var(--cv-espresso);
+    border-color: var(--cv-border);
+    background-color: var(--cv-surface);
+  }
+  
+  .btn-outline-espresso:hover,
+  .btn-outline-espresso:focus {
+    background-color: var(--cv-latte-soft);
+    border-color: var(--cv-latte);
+    color: var(--cv-espresso);
+  }
+  
+  .btn-latte {
+    background-color: var(--cv-latte);
+    border-color: var(--cv-latte);
+    color: #ffffff;
+  }
+  
+  .btn-latte:hover,
+  .btn-latte:focus {
+    background-color: #9a6b47;
+    border-color: #9a6b47;
+    color: #ffffff;
+  }
+  
+  /* カード */
+  .cv-card {
+    background-color: var(--cv-surface);
+    border: 1px solid var(--cv-border);
+    border-radius: 1rem;
+    box-shadow: 0 2px 12px rgba(58, 38, 29, 0.05);
+  }
+  
+  .cv-cafe-card {
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  }
+  
+  .cv-cafe-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--cv-latte);
+    box-shadow: 0 8px 20px rgba(58, 38, 29, 0.09);
+  }
+  
+  .cv-badge-latte {
+    background-color: var(--cv-latte-soft);
+    color: var(--cv-espresso);
+    font-weight: 600;
+  }
+  
+  .cv-text-espresso {
+    color: var(--cv-espresso);
+  }
+  
+  .cv-text-muted {
+    color: var(--cv-muted);
+  }
+  
+  .cv-text-latte {
+    color: var(--cv-latte);
+  }
+  
+  .cv-line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  /* 通知メッセージ */
+  .cv-alert-success {
+    background-color: #e8f1eb;
+    border: 1px solid #c7ddce;
+    color: #2c4d37;
+  }
+  
+  .cv-alert-danger {
+    background-color: #f9e9e8;
+    border: 1px solid #ecc9c6;
+    color: #7d2c26;
+  }
+  
+  /* フォーム */
+  .form-control,
+  .form-select {
+    border-color: var(--cv-border);
+    border-radius: 0.75rem;
+    padding: 0.65rem 0.9rem;
+  }
+  
+  .form-control:focus,
+  .form-select:focus {
+    border-color: var(--cv-latte);
+    box-shadow: 0 0 0 0.2rem rgba(176, 125, 86, 0.18);
+  }
+  
+  .form-check-input:checked {
+    background-color: var(--cv-espresso);
+    border-color: var(--cv-espresso);
+  }
+  
+  /* アバター & メディア */
+  .cv-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--cv-latte-soft);
+    color: var(--cv-espresso);
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  
+  .cv-avatar-lg {
+    width: 56px;
+    height: 56px;
+    font-size: 1.35rem;
+  }
+  
+  .cv-media-item {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 0.75rem;
+    border: 1px solid var(--cv-border);
+    background-color: #efe9e0;
+  }
+  
+  .cv-media-single {
+    max-height: 360px;
+    height: auto;
+  }
+  
+  .cv-history-thumb {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 0.75rem;
+    border: 1px solid var(--cv-border);
+    flex-shrink: 0;
+  }
+  
+  /* 地図 */
+  .cafe-map {
+    width: 100%;
+    height: 62vh;
+    min-height: 380px;
+    max-height: 580px;
+    border-radius: 1rem;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .cafe-map-sm {
+    height: 46vh;
+    min-height: 300px;
+    max-height: 420px;
+  }
+  
+  .leaflet-tile-pane {
+    filter: sepia(0.08) saturate(0.92);
+  }
+  
+  .leaflet-popup-content a.btn-espresso {
+    color: #fffaf4;
+    text-decoration: none;
+  }
+  
+  /* 下部固定ナビゲーション */
+  .cv-bottom-nav {
+    background-color: rgba(255, 253, 250, 0.95);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--cv-border);
+    box-shadow: 0 -4px 18px rgba(58, 38, 29, 0.06);
+    z-index: 1030;
+  }
+  
+  .cv-nav-item {
+    color: var(--cv-muted);
+    text-decoration: none;
+    font-size: 0.7rem;
+    font-weight: 500;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    flex: 1;
+    padding: 0.35rem 0;
+    transition: color 0.15s ease;
+  }
+  
+  .cv-nav-item i {
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+  
+  .cv-nav-item:hover,
+  .cv-nav-item.active {
+    color: var(--cv-espresso);
+    font-weight: 700;
+  }
+  
+  .cv-nav-post-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--cv-latte), var(--cv-espresso));
+    color: #fffaf4;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: -22px;
+    box-shadow: 0 6px 14px rgba(58, 38, 29, 0.28);
+    border: 3px solid var(--cv-surface);
+    transition: transform 0.15s ease;
+  }
+  
+  .cv-nav-item:hover .cv-nav-post-circle {
+    transform: translateY(-2px);
+  }

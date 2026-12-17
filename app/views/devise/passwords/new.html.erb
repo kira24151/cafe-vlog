@@ -1,0 +1,22 @@
+<div class="cv-card p-4 mx-auto" style="max-width: 440px;">
+  <div class="text-center mb-4">
+    <i class="bi bi-key-fill fs-1 cv-text-latte"></i>
+    <h1 class="h5 fw-bold cv-text-espresso mt-2 mb-1">パスワード再設定</h1>
+    <p class="small cv-text-muted mb-0">登録済みのメールアドレスを入力してください。</p>
+  </div>
+
+  <%= render "devise/shared/error_messages", resource: resource %>
+
+  <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post, data: { turbo: false } }) do |f| %>
+    <div class="mb-4">
+      <%= f.label :email, "メールアドレス", class: "form-label small fw-bold cv-text-espresso" %>
+      <%= f.email_field :email, autofocus: true, autocomplete: "email", placeholder: "you@example.com", class: "form-control", required: true %>
+    </div>
+
+    <%= f.submit "再設定メールを送信", class: "btn btn-espresso w-100 rounded-pill py-2 fw-bold mb-3" %>
+  <% end %>
+
+  <div class="text-center small">
+    <%= link_to "ログイン画面へ戻る", new_session_path(resource_name), class: "cv-text-latte fw-bold text-decoration-none" %>
+  </div>
+</div>
